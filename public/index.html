@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome Greeting</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background:
+        radial-gradient(circle at top left, rgba(80, 120, 255, 0.18), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(120, 80, 255, 0.2), transparent 30%),
+        linear-gradient(135deg, #081a4d, #142d8c 45%, #1f44d8 100%);
+      overflow: hidden;
+    }
+
+    .background-glow {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      background: rgba(88, 119, 255, 0.28);
+      filter: blur(90px);
+      border-radius: 50%;
+      z-index: 0;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 380px;
+      padding: 38px 32px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      text-align: center;
+    }
+
+    .card h1 {
+      font-size: 44px;
+      font-weight: 700;
+      color: #f5f7ff;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .card p {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 28px;
+    }
+
+    .input-box {
+      margin-bottom: 28px;
+    }
+
+    .input-box input {
+      width: 100%;
+      height: 56px;
+      padding: 0 18px;
+      border-radius: 14px;
+      outline: none;
+      border: 2px solid rgba(110, 150, 255, 0.5);
+      background: rgba(190, 165, 186, 0.06);
+      color: #ffffff;
+      font-size: 16px;
+      box-shadow:
+        0 0 12px rgba(81, 127, 255, 0.35),
+        inset 0 0 8px rgba(255, 255, 255, 0.05);
+      transition: 0.25s ease;
+    }
+
+    .input-box input::placeholder {
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .input-box input:focus {
+      border-color: rgba(138, 170, 255, 0.95);
+      box-shadow:
+        0 0 18px rgba(92, 138, 255, 0.55),
+        0 0 35px rgba(58, 112, 255, 0.2);
+    }
+
+    .btn {
+      width: 100%;
+      height: 56px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: 600;
+      color: white;
+      background: linear-gradient(90deg, #8d3c7f, #4a7dff);
+      box-shadow:
+        0 10px 24px rgba(34, 89, 255, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 14px 28px rgba(241, 184, 215, 0.42),
+        inset 0 1px 0 rgba(188, 74, 154, 0.15);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .message {
+      margin-top: 20px;
+      min-height: 24px;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        width: 92%;
+        padding: 30px 22px;
+      }
+
+      .card h1 {
+        font-size: 34px;
+      }
+
+      .card p {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="background-glow"></div>
+
+  <div class="card">
+    <h1>Welcome</h1>
+    <p>Please enter your name to receive a greeting.</p>
+
+    <div class="input-box">
+      <input type="text" id="nameInput" placeholder="Enter your name" />
+    </div>
+
+    <button class="btn" onclick="showGreeting()">Get Greeting</button>
+
+    <div class="message" id="message"></div>
+  </div>
+
+  <script>
+    function showGreeting() {
+      const name = document.getElementById("nameInput").value.trim();
+      const message = document.getElementById("message");
+
+      if (name === "") {
+        message.textContent = "Please enter your name first.";
+        return;
+      }
+
+      message.textContent = `Hello, ${name}! Welcome.`;
+    }
+  </script>
+</body>
+</html>
